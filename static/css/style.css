@@ -1,0 +1,425 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+    --gold: #d6b46a;
+    --gold-light: #f4d995;
+    --cyan: #6deaff;
+    --dark: #05080d;
+    --muted: #84909e;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 50% 45%, #17202b 0%, #080d14 48%, #020407 100%);
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+}
+
+.background-grid {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.12;
+    background-image:
+        linear-gradient(rgba(109, 234, 255, .15) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(109, 234, 255, .15) 1px, transparent 1px);
+    background-size: 55px 55px;
+    mask-image: radial-gradient(ellipse, black, transparent 75%);
+}
+
+.ambient {
+    position: fixed;
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+    filter: blur(130px);
+    opacity: .12;
+    pointer-events: none;
+}
+
+.ambient-one {
+    background: #c99b45;
+    top: 10%;
+    left: 10%;
+}
+
+.ambient-two {
+    background: #00aaca;
+    bottom: 5%;
+    right: 8%;
+}
+
+.intro-screen {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 35px 6%;
+    position: relative;
+}
+
+.top-label {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #9aa9b9;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #65f3c0;
+    box-shadow: 0 0 12px #65f3c0;
+}
+
+.hero {
+    width: min(800px, 100%);
+    text-align: center;
+    animation: reveal 1.3s ease both;
+}
+
+.museum-symbol {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 30px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(214, 180, 106, .5);
+    border-radius: 50%;
+    color: var(--gold-light);
+    font-size: 55px;
+    box-shadow: 0 0 55px rgba(214, 180, 106, .13),
+                inset 0 0 30px rgba(214, 180, 106, .08);
+    animation: glow 3s infinite alternate;
+}
+
+.eyebrow {
+    color: var(--cyan);
+    font-size: 10px;
+    letter-spacing: 5px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(35px, 7vw, 76px);
+    font-weight: 800;
+    letter-spacing: 5px;
+    line-height: 1.2;
+}
+
+h1 span {
+    display: block;
+    color: var(--gold-light);
+    text-shadow: 0 0 35px rgba(214, 180, 106, .25);
+}
+
+.subtitle {
+    margin-top: 18px;
+    font-family: 'Orbitron', sans-serif;
+    color: #aab6c4;
+    font-size: 13px;
+    letter-spacing: 9px;
+}
+
+.separator {
+    width: 100px;
+    height: 1px;
+    margin: 35px auto;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.description {
+    max-width: 470px;
+    margin: 0 auto;
+    color: #a8b2bf;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.start-button {
+    margin-top: 38px;
+    padding: 17px 30px;
+    min-width: 260px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    background: linear-gradient(120deg, #d2ad61, #f0d28d);
+    border: none;
+    color: #101116;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.start-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 35px rgba(214, 180, 106, .3);
+}
+
+.arrow {
+    font-size: 20px;
+}
+
+.controls-hint {
+    margin-top: 25px;
+    color: #687585;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+footer {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    color: #596574;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes glow {
+    from {
+        box-shadow: 0 0 25px rgba(214, 180, 106, .1);
+    }
+    to {
+        box-shadow: 0 0 60px rgba(214, 180, 106, .3);
+    }
+}
+
+@media (max-width: 600px) {
+    .intro-screen {
+        padding: 25px 5%;
+    }
+
+    .eyebrow {
+        letter-spacing: 2px;
+    }
+
+    .subtitle {
+        letter-spacing: 4px;
+    }
+
+    footer {
+        font-size: 7px;
+    }
+}
+
+/* ==========================================
+   CRYPTO MUSEUM - CINEMATIC INTRO UPGRADE
+========================================== */
+
+#cryptoIntroScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at center,
+            rgba(48, 38, 20, 0.38),
+            transparent 55%),
+        linear-gradient(135deg, #030507, #10141c, #030507);
+    transition: opacity 1s ease;
+}
+
+/* Animated golden light */
+#cryptoIntroScreen::before {
+    content: "";
+    position: absolute;
+    width: 650px;
+    height: 650px;
+    border: 1px solid rgba(232, 196, 126, 0.16);
+    border-radius: 50%;
+    box-shadow:
+        0 0 40px rgba(232, 196, 126, 0.08),
+        inset 0 0 50px rgba(232, 196, 126, 0.06);
+    animation: introOrbit 18s linear infinite;
+    pointer-events: none;
+}
+
+/* Second golden ring */
+#cryptoIntroScreen::after {
+    content: "";
+    position: absolute;
+    width: 850px;
+    height: 850px;
+    border: 1px solid rgba(232, 196, 126, 0.07);
+    border-radius: 50%;
+    animation: introOrbit 28s linear infinite reverse;
+    pointer-events: none;
+}
+
+/* Intro content */
+#cryptoIntroScreen > div:not(.golden-particles) {
+    position: relative;
+    z-index: 2;
+    animation: introReveal 1.5s ease both;
+}
+
+/* Museum title */
+#cryptoIntroScreen h1 {
+    animation: titleGlow 3s ease-in-out infinite alternate;
+}
+
+/* Start button */
+#cryptoIntroScreen button {
+    position: relative;
+    overflow: hidden;
+    padding: 18px 38px;
+    border: 1px solid #f4d995;
+    background: linear-gradient(120deg, #b88b3e, #f4d995, #b88b3e);
+    color: #080a0e;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 800;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all .35s ease;
+    box-shadow: 0 0 20px rgba(232, 196, 126, .15);
+}
+
+#cryptoIntroScreen button:hover {
+    transform: translateY(-5px) scale(1.04);
+    box-shadow:
+        0 0 20px rgba(232, 196, 126, .5),
+        0 0 55px rgba(232, 196, 126, .25);
+}
+
+/* Golden button light sweep */
+#cryptoIntroScreen button::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 70%;
+    height: 100%;
+    background: rgba(255, 255, 255, .35);
+    transform: skewX(-25deg);
+    transition: left .65s ease;
+}
+
+#cryptoIntroScreen button:hover::before {
+    left: 150%;
+}
+
+@keyframes introOrbit {
+    from {
+        transform: rotate(0deg) scale(1);
+    }
+    to {
+        transform: rotate(360deg) scale(1.08);
+    }
+}
+
+@keyframes introReveal {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(.96);
+        filter: blur(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes titleGlow {
+    from {
+        text-shadow: 0 0 15px rgba(232, 196, 126, .2);
+    }
+    to {
+        text-shadow:
+            0 0 20px rgba(232, 196, 126, .55),
+            0 0 45px rgba(232, 196, 126, .25);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #cryptoIntroScreen *,
+    #cryptoIntroScreen::before,
+    #cryptoIntroScreen::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* =================================
+   GOLDEN FLOATING PARTICLES
+================================= */
+
+
+.golden-particles {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.gold-particle {
+    position: absolute;
+    display: block;
+    border-radius: 50%;
+    background: #ffe6a3;
+    opacity: 0.9;
+
+    box-shadow:
+        0 0 8px #ffe6a3,
+        0 0 18px #d6b46a,
+        0 0 30px rgba(244, 217, 149, 0.8);
+
+    animation: particleFloat 9s linear infinite;
+}
+
+@keyframes particleFloat {
+    0% {
+        transform: translateY(0) translateX(0);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    80% {
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translateY(-100vh) translateX(35px);
+        opacity: 0;
+    }
+}

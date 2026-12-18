@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script type="importmap">
+{
+    "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+}
+</script>
+    <title>The Crypto Museum | Escape Through Time</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="background-grid"></div>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <main class="intro-screen">
+
+        <div class="top-label">
+            <span class="status-dot"></span>
+            DIGITAL ARCHIVE // SYSTEM ONLINE
+        </div>
+
+        <section class="hero">
+
+            <div class="museum-symbol">⌬</div>
+
+            <p class="eyebrow">A JOURNEY THROUGH THE HISTORY OF SECRETS</p>
+
+            <h1>
+                THE CRYPTO
+                <span>MUSEUM</span>
+            </h1>
+
+            <p class="subtitle">ESCAPE THROUGH TIME</p>
+
+            <div class="separator"></div>
+
+            <p class="description">
+                Seven chambers. Seven cryptographic challenges.
+                One mission: uncover the secrets and escape.
+            </p>
+
+            <button id="startButton" class="start-button">
+                <span>ENTER THE MUSEUM</span>
+                <span class="arrow">→</span>
+            </button>
+
+            <p class="controls-hint">
+                FIRST PERSON EXPERIENCE &nbsp; • &nbsp; 3D ENVIRONMENT
+            </p>
+
+        </section>
+
+        <footer>
+            <span>THE CRYPTO MUSEUM</span>
+            <span>CLASSIFIED ARCHIVE · 2026</span>
+        </footer>
+
+    </main>
+
+ <script type="module"
+        src="{{ url_for('static', filename='js/museum.js') }}">
+</script>
+
+</body>
+</html>
